@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /** REST endpoints (like an ASP.NET Core API controller). */
 @RestController
@@ -27,5 +28,10 @@ public class ProductController {
     @GetMapping("/{id}")
     public Product getById(@PathVariable long id) {
         return service.findById(id);
+    }
+
+    @GetMapping("/{id}/discount")
+    public Product getDiscounted(@PathVariable long id, @RequestParam int percent) {
+        return service.applyDiscount(id, percent);
     }
 }

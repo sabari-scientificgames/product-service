@@ -30,4 +30,11 @@ class ProductControllerTest {
         mockMvc.perform(get("/api/products/99"))
                 .andExpect(status().isNotFound());
     }
+
+      @Test
+    void discountReturnsReducedPrice() throws Exception {
+        mockMvc.perform(get("/api/products/2/discount?percent=10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.price").value(450.0));
+    }
 }
