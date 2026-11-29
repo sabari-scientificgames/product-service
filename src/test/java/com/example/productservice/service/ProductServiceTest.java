@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.example.productservice.exception.ProductNotFoundException;
 import org.junit.jupiter.api.Test;
+import java.math.BigDecimal;
 
 class ProductServiceTest {
 
@@ -24,4 +25,10 @@ class ProductServiceTest {
     void findByIdThrowsWhenMissing() {
         assertThrows(ProductNotFoundException.class, () -> service.findById(99));
     }
+
+      @Test
+    void applyDiscountReducesPrice() {
+        assertEquals(new BigDecimal("49500.00"), service.applyDiscount(1, 10).price());
+    }
+
 }

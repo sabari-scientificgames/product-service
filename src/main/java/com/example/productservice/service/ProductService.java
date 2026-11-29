@@ -5,6 +5,7 @@ import com.example.productservice.model.Product;
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import java.math.RoundingMode;
 
 /** Business logic. Data is held in memory, so no database is needed. */
 @Service
@@ -24,5 +25,13 @@ public class ProductService {
                 .filter(p -> p.id() == id)
                 .findFirst()
                 .orElseThrow(() -> new ProductNotFoundException(id));
+    }
+
+        public Product applyDiscount(long id, int percent) {
+        Product product = findById(id);
+        BigDecimal price = product.price()
+                .multiply(BigDecimal.valueOf(100 - percent))
+                .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+        return new Product(product.id(), product.name(), price);
     }
 }
